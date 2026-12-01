@@ -4,6 +4,26 @@ import type { SlotProvider, SlotQuery, AvailableSlot } from "../types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { decryptSession } from "@/lib/crypto/session";
 
+type PortalExam = {
+  practiceId: string | null;
+  practiceDateTime: string | null;
+  theoryId: string | null;
+  theoryDateTime: string | null;
+  examType: "Practice" | "Theoretical";
+  placePracticeAmount: number;
+  placeTheoryAmount: number;
+  category: string;
+  organizationId: number;
+  organizationName: string;
+};
+
+type PortalResponse = {
+  examCollectionForDay?: Array<{
+    date: string;
+    examCollections: PortalExam[];
+  }>;
+};
+
 export class InfoKierowcaNotifyProvider implements SlotProvider {
   readonly id = "info-kierowca-notify";
   readonly isEnabled = true;
@@ -67,12 +87,39 @@ export class InfoKierowcaNotifyProvider implements SlotProvider {
 
     if (!res.ok) return [];
 
-    const data = await res.json();
+    const data = (await res.json()) as PortalResponse;
     return this.mapResponse(data, query);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  private mapResponse(_data: unknown, _query: SlotQuery): AvailableSlot[] {
-    return [];
+  private mapResponse(data: PortalResponse, query: SlotQuery): AvailableSlot[] {
+    const results: AvailableSlot[] = [];
+
+    for (const day of data.examCollectionForDay ?? []) {
+      for (const exam of day.examCollections ?? []) {
+        const isPractice = exam.examType === "Practice";
+        const isTheory = exam.examType === "Theoretical";
+
+        const places = isPractice ? exam.placePracticeAmount : exam.placeTheoryAmount;
+        if (places <= 0) continue;
+
+        const datetime = isPractice ? exam.practiceDateTime : exam.theoryDateTime;
+        if (!datetime) continue;
+
+        if (query.examType === "practice" && !isPractice) continue;
+        if (query.examType === "theory" && !isTheory) continue;
+        if (exam.category !== query.category) continue;
+
+        results.push({
+          organizationId: exam.organizationId,
+          organizationName: exam.organizationName,
+          examType: isPractice ? "practice" : "theory",
+          category: exam.category,
+          examDatetime: datetime,
+          raw: exam,
+        });
+      }
+    }
+
+    return results;
   }
 }
