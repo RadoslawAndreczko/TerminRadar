@@ -26,7 +26,8 @@ export async function POST(request: Request) {
 
     const expiresAt = new Date(Date.now() + 14 * 60 * 1000).toISOString();
 
-    const { error } = await admin.from("portal_sessions").upsert(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { error } = await (admin as any).from("portal_sessions").upsert(
       {
         user_id: user.id,
         encrypted_data: encrypted,
