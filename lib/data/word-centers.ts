@@ -66,6 +66,7 @@ export const WORD_CENTERS: readonly WordCenter[] = [
   { id: 37, name: "WORD Katowice", city: "Katowice", voivodeship: "śląskie" },
   { id: 38, name: "WORD Bielsko-Biała", city: "Bielsko-Biała", voivodeship: "śląskie" },
   { id: 39, name: "WORD Częstochowa", city: "Częstochowa", voivodeship: "śląskie" },
+  { id: 50, name: "WORD Rybnik", city: "Rybnik", voivodeship: "śląskie" },
   // świętokrzyskie
   { id: 40, name: "WORD Kielce", city: "Kielce", voivodeship: "świętokrzyskie" },
   // warmińsko-mazurskie
