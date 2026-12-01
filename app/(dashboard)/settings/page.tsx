@@ -7,8 +7,10 @@ import { EmailNotificationsToggle } from "@/components/settings/email-notificati
 import { ProfileForm } from "@/components/settings/profile-form";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { ThemeSelector } from "@/components/settings/theme-selector";
+import { PortalSessionForm } from "@/components/settings/portal-session-form";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const metadata: Metadata = { title: "Ustawienia" };
 
@@ -22,6 +24,19 @@ export default async function SettingsPage() {
     .maybeSingle();
 
   const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+
+  // Sprawdź status sesji portalu
+  const admin = createAdminClient();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: session } = await (admin as any)
+    .from("portal_sessions")
+    .select("status, expires_at")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  const hasActiveSession =
+    session?.status === "active" &&
+    new Date(session.expires_at) > new Date();
 
   return (
     <>
@@ -37,6 +52,13 @@ export default async function SettingsPage() {
             enabled={profile?.email_notifications ?? true}
             emailConfigured={emailConfigured}
           />
+        </SettingsSection>
+
+        <SettingsSection
+          title="Sesja info-kierowca.pl"
+          description="Potrzebna do sprawdzania terminów i wysyłania powiadomień."
+        >
+          <PortalSessionForm hasActiveSession={hasActiveSession} />
         </SettingsSection>
 
         <SettingsSection title="Hasło" description="Jeśli logujesz się linkiem z e-maila, możesz tu ustawić hasło.">
