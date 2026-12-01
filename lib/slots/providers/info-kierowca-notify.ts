@@ -73,7 +73,8 @@ export class InfoKierowcaNotifyProvider implements SlotProvider {
     return this.mapResponse(data, query);
   }
 
-  private mapResponse(data: any, query: SlotQuery): AvailableSlot[] {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  private mapResponse(_data: unknown, _query: SlotQuery): AvailableSlot[] {
     // TODO: uzupełnij mapowanie po zrzucie prawdziwej odpowiedzi z portalu
     return [];
   }
