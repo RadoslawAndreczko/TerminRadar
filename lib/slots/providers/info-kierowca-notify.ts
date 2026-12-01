@@ -15,7 +15,8 @@ export class InfoKierowcaNotifyProvider implements SlotProvider {
   async fetchSlots(query: SlotQuery): Promise<AvailableSlot[]> {
     const admin = createAdminClient();
 
-    const { data: sessions } = await admin
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: sessions } = await (admin as any)
       .from("portal_sessions")
       .select("encrypted_data, expires_at, status, user_id")
       .eq("status", "active")
