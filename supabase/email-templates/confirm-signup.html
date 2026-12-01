@@ -1,0 +1,15 @@
+<!--
+  Supabase Dashboard → Authentication → Email Templates → "Confirm signup"
+  Temat (Subject): Potwierdź adres e-mail w TerminRadar
+-->
+<div style="font-family: Arial, Helvetica, sans-serif; max-width: 480px; margin: 0 auto; color: #1c2230;">
+  <h2 style="margin: 0 0 12px;">Potwierdź adres e-mail</h2>
+  <p style="line-height: 1.5;">Dziękujemy za założenie konta. Kliknij przycisk, aby potwierdzić adres — na niego będziemy wysyłać powiadomienia o wolnych terminach.</p>
+  <p style="margin: 24px 0;">
+    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email"
+       style="background: #1f4fd1; color: #ffffff; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+      Potwierdź adres
+    </a>
+  </p>
+  <p style="font-size: 13px; color: #6b7280; line-height: 1.5;">Jeśli nie zakładałeś konta, zignoruj tę wiadomość.</p>
+</div>
