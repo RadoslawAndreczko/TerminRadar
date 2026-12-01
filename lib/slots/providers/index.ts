@@ -1,5 +1,5 @@
 import type { SlotProvider } from "../types";
-import { MockProvider } from "./mock";
+import { MockSlotProvider } from "./mock";
 import { InfoKierowcaNotifyProvider } from "./info-kierowca-notify";
 
 export function getSlotProvider(): SlotProvider {
@@ -10,7 +10,7 @@ export function getSlotProvider(): SlotProvider {
     case "info-kierowca-notify":
       return new InfoKierowcaNotifyProvider();
     case "mock":
-      return new MockProvider();
+      return new MockSlotProvider();
     case "none":
     default:
       return {
