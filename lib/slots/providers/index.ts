@@ -23,3 +23,12 @@ export function getSlotProvider(): SlotProvider {
       };
   }
 }
+
+export function getSlotProviderStatus() {
+  const provider = getSlotProvider();
+  return {
+    id: provider.id,
+    isEnabled: provider.isEnabled,
+    isTestData: provider.isTestData,
+  };
+}
