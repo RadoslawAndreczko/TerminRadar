@@ -4,9 +4,6 @@ import type { SlotProvider, SlotQuery, AvailableSlot } from "../types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { decryptSession } from "@/lib/crypto/session";
 
-/**
- * Provider info-kierowca.pl — tylko odczyt terminów (powiadomienia).
- */
 export class InfoKierowcaNotifyProvider implements SlotProvider {
   readonly id = "info-kierowca-notify";
   readonly isEnabled = true;
@@ -76,7 +73,6 @@ export class InfoKierowcaNotifyProvider implements SlotProvider {
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   private mapResponse(_data: unknown, _query: SlotQuery): AvailableSlot[] {
-    // TODO: uzupełnij mapowanie po zrzucie prawdziwej odpowiedzi z portalu
     return [];
   }
 }
