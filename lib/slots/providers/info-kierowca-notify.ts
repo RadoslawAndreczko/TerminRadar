@@ -68,9 +68,12 @@ export class InfoKierowcaNotifyProvider implements SlotProvider {
     query: SlotQuery,
     cookies: string
   ): Promise<AvailableSlot[]> {
+    // Tymczasowo wymuszamy ID Rybnika (49). Później zrobimy mapowanie externalId.
+    const portalOrgId = query.organizationId === 50 ? 49 : query.organizationId;
+
     const body = {
       startDate: query.dateFrom,
-      organizationId: [query.organizationId],
+      organizationId: [portalOrgId],
     };
 
     const res = await fetch(
