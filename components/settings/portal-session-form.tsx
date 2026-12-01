@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 
 export function PortalSessionForm({
@@ -46,12 +45,12 @@ export function PortalSessionForm({
           Zaloguj się na info-kierowca.pl, otwórz DevTools → Application → Cookies,
           skopiuj cały nagłówek Cookie i wklej poniżej.
         </p>
-        <Textarea
+        <textarea
           value={cookies}
           onChange={(e) => setCookies(e.target.value)}
           placeholder="Wklej tutaj cookies (np. __Secure-PUDOJT=...; inne=...)"
           rows={6}
-          className="font-mono text-xs"
+          className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 font-mono text-xs"
         />
       </div>
 
